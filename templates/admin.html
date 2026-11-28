@@ -1,0 +1,4 @@
+{% extends "base.html" %}
+{% block title %}Tableau de bord | NOVANUM{% endblock %}
+{% block content %}<section class="section"><div class="section-heading"><div><p class="eyebrow">ESPACE ADMINISTRATEUR</p><h1>Tableau de bord</h1></div><a class="button" href="{{ url_for('new_post') }}">+ Nouvelle publication</a></div>
+<div class="admin-list">{% for post in posts %}<div class="admin-row"><div><span class="tag">{{ post.category }}</span><strong>{{ post.title }}</strong><small>{{ post.created_at }}</small></div><div class="actions"><a href="{{ url_for('edit_post', post_id=post.id) }}">Modifier</a><form method="post" action="{{ url_for('delete_post', post_id=post.id) }}" onsubmit="return confirm('Supprimer cette publication ?')"><button class="danger-link">Supprimer</button></form></div></div>{% else %}<p>Aucune publication.</p>{% endfor %}</div></section>{% endblock %}

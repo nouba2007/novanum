@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{% if post %}Modifier{% else %}Nouvelle publication{% endif %} | NOVANUM{% endblock %}
+{% block content %}<section class="form-page wide"><p class="eyebrow">GESTION DU CONTENU</p><h1>{% if post %}Modifier la publication{% else %}Créer une publication{% endif %}</h1>
+<form method="post" enctype="multipart/form-data" class="form-card">
+<label>Titre<input name="title" required value="{{ post.title if post else '' }}"></label>
+<label>Catégorie<select name="category" required>{% for cat in categories %}<option value="{{ cat }}" {% if post and post.category == cat %}selected{% endif %}>{{ cat }}</option>{% endfor %}</select></label>
+<label>Résumé<textarea name="excerpt" rows="3" required>{{ post.excerpt if post else '' }}</textarea></label>
+<label>Contenu<textarea name="content" rows="12" required>{{ post.content if post else '' }}</textarea></label>
+<label>Image (facultatif)<input type="file" name="image" accept=".png,.jpg,.jpeg,.webp"></label>
+<label>Document à télécharger (facultatif)<input type="file" name="attachment" accept=".pdf,.doc,.docx,.ppt,.pptx"></label>
+<button class="button" type="submit">Enregistrer</button><a class="text-link" href="{{ url_for('dashboard') }}">Annuler</a>
+</form></section>{% endblock %}

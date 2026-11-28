@@ -1,0 +1,12 @@
+{% extends "base.html" %}
+{% block title %}{{ post.title }} | NOVANUM{% endblock %}
+{% block content %}
+<article class="article-page">
+  <a class="text-link" href="{{ url_for('index') }}">← Retour aux publications</a>
+  <p class="eyebrow">{{ post.category }} · {{ post.created_at }}</p>
+  <h1>{{ post.title }}</h1><p class="lead">{{ post.excerpt }}</p>
+  {% if post.image %}<img class="article-image" src="{{ url_for('static', filename='uploads/' ~ post.image) }}" alt="">{% endif %}
+  <div class="article-content">{{ post.content }}</div>
+  {% if post.attachment %}<p><a class="button" href="{{ url_for('static', filename='uploads/' ~ post.attachment) }}" download>Télécharger la ressource</a></p>{% endif %}
+</article>
+{% endblock %}
